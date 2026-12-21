@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1172" viewBox="0 0 1200 1172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-labelledby="t d">
+<title id="t">skydive-inference — Qwen4-35B-A3B decode throughput: engine shootout and hardware scaling</title>
+<desc id="d">Horizontal bar chart of measured decode tok/s: Basalt v0.10.0 on RTX 5060 Ti 8 GB (weighted community 161.3, struct 203.1, prose 99.3, conv 93.3, short hot 115.9, cold 80.8, 99K-context 58.0); Basalt on RTX 5070 12 GB (community 369–473, production mean 212.7); PolyStrata v0.2.20 on RTX 5060 Ti (BasinKV 94.4 at 106,411 tokens, 80.5 short; tuned 69.1/68.3; default 62.4/54.2); Mac Splash :8080 vision (about 75 recovered, 40.5 under memory pressure).</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a3160"/><stop offset="0.42" stop-color="#0d1729"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
+<radialGradient id="glowA" cx="0.06" cy="0.02" r="0.62"><stop offset="0" stop-color="#2c4d8a" stop-opacity="0.72"/><stop offset="1" stop-color="#2c4d8a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowB" cx="0.98" cy="1.0" r="0.55"><stop offset="0" stop-color="#0e3440" stop-opacity="0.72"/><stop offset="1" stop-color="#0e3440" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity="0.055"/></pattern>
+<linearGradient id="gNum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c4fb"/><stop offset="1" stop-color="#5b9bf6"/></linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+<linearGradient id="gBlueHi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a5cdff"/></linearGradient>
+<linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0891b2"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d97706"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+<linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+</defs>
+<rect width="1200" height="1172" fill="url(#bg)"/>
+<rect width="1200" height="1172" fill="url(#glowA)"/>
+<rect width="1200" height="1172" fill="url(#glowB)"/>
+<rect width="1200" height="1172" fill="url(#dots)"/>
+<g fill="none" stroke="#60a5fa">
+<circle cx="1100" cy="190" r="58" stroke-opacity="0.28" stroke-width="1.2"/>
+<circle cx="1100" cy="190" r="88" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="3 9"/>
+<circle cx="1100" cy="190" r="118" stroke-opacity="0.11" stroke-width="1.2" stroke-dasharray="2 10"/>
+<circle cx="1100" cy="190" r="150" stroke-opacity="0.07" stroke-width="1.2"/>
+</g>
+<circle cx="1100" cy="190" r="5" fill="#34d399"/>
+<circle cx="1100" cy="190" r="11" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M1008 102 h8 M1012 98 v8" stroke="#93c4fb" stroke-opacity="0.4" stroke-width="1.2" fill="none"/>
+<path d="M1184 102 h8 M1188 98 v8" stroke="#93c4fb" stroke-opacity="0.4" stroke-width="1.2" fill="none"/>
+<path d="M1008 278 h8 M1012 274 v8" stroke="#93c4fb" stroke-opacity="0.4" stroke-width="1.2" fill="none"/>
+<path d="M1184 278 h8 M1188 274 v8" stroke="#93c4fb" stroke-opacity="0.4" stroke-width="1.2" fill="none"/>
+<rect x="36" y="34" width="40" height="40" rx="10" fill="#14284a" stroke="#2e4c7d" stroke-width="1"/>
+<rect x="45" y="55" width="5" height="12" rx="1.5" fill="#60a5fa"/>
+<rect x="53" y="49" width="5" height="18" rx="1.5" fill="#93c4fb"/>
+<rect x="61" y="43" width="5" height="24" rx="1.5" fill="#34d399"/>
+<text x="88" y="53" font-size="20" font-weight="700" fill="#f1f6fc" letter-spacing="-0.2">skydive-inference</text>
+<text x="292" y="53" font-size="13.5" fill="#8ea6c6">local Qwen4-35B-A3B inference stack</text>
+<text x="1164" y="53" font-size="10.5" font-weight="600" fill="#8ea6c6" text-anchor="end" letter-spacing="1.6">DEMO 01 · THROUGHPUT</text>
+<line x1="36" y1="88" x2="1164" y2="88" stroke="#ffffff" stroke-opacity="0.09"/>
+<rect x="36" y="112" width="468.5" height="28" rx="14" fill="#12233f" stroke="#2e4d80" stroke-width="1"/>
+<circle cx="53" cy="126" r="4" fill="#34d399"/>
+<text x="65" y="130" font-size="11.5" font-weight="600" fill="#bfe0ff" letter-spacing="1.1">OPEN ENGINE BENCH · FLEET ROLLOUT · SUSTAINED LOAD</text>
+<text x="36" y="240" font-size="98" font-weight="800" fill="url(#gNum)" letter-spacing="-2">161.3</text>
+<text x="300" y="240" font-size="38" font-weight="700" fill="#f1f6fc">tok/s</text>
+<text x="430" y="238" font-size="29" font-weight="700" fill="#dbe7f7">weighted decode</text>
+<text x="36" y="278" font-size="17.5" fill="#a9bcd6">Basalt v0.10.0 · Qwen4-35B-A3B NVFP4 · 131,072 ctx · 7.02 GiB peak VRAM · 99,448-token prompt in 21.8 s · on an 8 GB RTX 5060 Ti</text>
+<rect x="36" y="300" width="200.4" height="30" rx="15" fill="#10203a" stroke="#2a466f" stroke-width="1"/>
+<text x="50" y="319.5" font-size="12.5" font-weight="700" fill="#60a5fa">01</text>
+<text x="73" y="319.5" font-size="12.5" fill="#dbe7f7">Basalt NVFP4 · 8 GB</text>
+<rect x="246.4" y="300" width="228.9" height="30" rx="15" fill="#10203a" stroke="#2a466f" stroke-width="1"/>
+<text x="260.4" y="319.5" font-size="12.5" font-weight="700" fill="#22d3ee">02</text>
+<text x="283.4" y="319.5" font-size="12.5" fill="#dbe7f7">6 endpoints · 5070 ≈ 2×</text>
+<rect x="485.2" y="300" width="193.2" height="30" rx="15" fill="#10203a" stroke="#2a466f" stroke-width="1"/>
+<text x="499.2" y="319.5" font-size="12.5" font-weight="700" fill="#34d399">03</text>
+<text x="522.2" y="319.5" font-size="12.5" fill="#dbe7f7">~39× batch speedup</text>
+<rect x="688.5" y="300" width="236" height="30" rx="15" fill="#10203a" stroke="#2a466f" stroke-width="1"/>
+<text x="702.5" y="319.5" font-size="12.5" font-weight="700" fill="#34d399">04</text>
+<text x="725.5" y="319.5" font-size="12.5" fill="#dbe7f7">Mac Splash · 92.06% SSv2</text>
+<line x1="36" y1="360" x2="1164" y2="360" stroke="#ffffff" stroke-opacity="0.09"/>
+<text x="36" y="392" font-size="17.5" font-weight="700" fill="#eef4fc">Decode throughput — measured tok/s (higher is better)</text>
+<text x="1031.2" y="392" font-size="11.5" fill="#a9bcd6" text-anchor="start">Splash · Mac (shared)</text>
+<rect x="1015.2" y="381" width="10" height="10" rx="2" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1" stroke-dasharray="2 2"/>
+<text x="891.6" y="392" font-size="11.5" fill="#a9bcd6" text-anchor="start">PolyStrata · 8 GB</text>
+<rect x="875.6" y="381" width="10" height="10" rx="2" fill="#fbbf24"/>
+<text x="771.1" y="392" font-size="11.5" fill="#a9bcd6" text-anchor="start">Basalt · 12 GB</text>
+<rect x="755.1" y="381" width="10" height="10" rx="2" fill="#22d3ee"/>
+<text x="656.9" y="392" font-size="11.5" fill="#a9bcd6" text-anchor="start">Basalt · 8 GB</text>
+<rect x="640.9" y="381" width="10" height="10" rx="2" fill="#60a5fa"/>
+<line x1="450" y1="428" x2="450" y2="1054" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+<text x="450" y="420" font-size="10.5" fill="#7b90ae" text-anchor="middle">0</text>
+<line x1="576" y1="428" x2="576" y2="1054" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+<text x="576" y="420" font-size="10.5" fill="#7b90ae" text-anchor="middle">100</text>
+<line x1="702" y1="428" x2="702" y2="1054" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+<text x="702" y="420" font-size="10.5" fill="#7b90ae" text-anchor="middle">200</text>
+<line x1="828" y1="428" x2="828" y2="1054" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+<text x="828" y="420" font-size="10.5" fill="#7b90ae" text-anchor="middle">300</text>
+<line x1="954" y1="428" x2="954" y2="1054" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+<text x="954" y="420" font-size="10.5" fill="#7b90ae" text-anchor="middle">400</text>
+<line x1="1080" y1="428" x2="1080" y2="1054" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+<text x="1080" y="420" font-size="10.5" fill="#7b90ae" text-anchor="middle">500</text>
+<text x="1094" y="420" font-size="10.5" fill="#7b90ae">tok/s</text>
+<rect x="36" y="433" width="4" height="16" rx="2" fill="#60a5fa"/>
+<text x="48" y="446" font-size="14.5" font-weight="700" fill="#eef4fc">RTX 5060 Ti 8 GB · Windows · Basalt v0.10.0  (NVFP4, 34.4 GB, kv int8)</text>
+<text x="1164" y="446" font-size="11.5" fill="#8ea6c6" text-anchor="end">peak VRAM 7.02 GiB · 21.7 GiB RAM · ctx 131,072</text>
+<text x="48" y="473.5" font-size="13" fill="#c3d3e8">community · struct fixture (7,230 tok)</text>
+<rect x="450" y="459" width="255.9" height="20" rx="4" fill="url(#gBlue)"/>
+<text x="714.9" y="473.5" font-size="13" font-weight="600" fill="#ffffff">203.1</text>
+<text x="48" y="504.5" font-size="13" font-weight="700" fill="#ffffff">★ community · weighted, 3 fixtures</text>
+<rect x="446" y="485" width="211.2" height="30" rx="8" fill="#60a5fa" fill-opacity="0.14"/>
+<rect x="450" y="490" width="203.2" height="20" rx="4" fill="url(#gBlueHi)" stroke="#bfdbfe" stroke-opacity="0.55" stroke-width="1"/>
+<text x="662.2" y="504.5" font-size="13" font-weight="700" fill="#ffffff">161.3</text>
+<text x="48" y="535.5" font-size="13" fill="#c3d3e8">short prompt · hot (34 tok)</text>
+<rect x="450" y="521" width="146" height="20" rx="4" fill="url(#gBlue)"/>
+<text x="605" y="535.5" font-size="13" font-weight="600" fill="#ffffff">115.9</text>
+<text x="48" y="566.5" font-size="13" fill="#c3d3e8">community · prose fixture (975 tok)</text>
+<rect x="450" y="552" width="125.1" height="20" rx="4" fill="url(#gBlue)"/>
+<text x="584.1" y="566.5" font-size="13" font-weight="600" fill="#ffffff">99.3</text>
+<text x="48" y="597.5" font-size="13" fill="#c3d3e8">community · conv fixture (1,200 tok)</text>
+<rect x="450" y="583" width="117.6" height="20" rx="4" fill="url(#gBlue)"/>
+<text x="576.6" y="597.5" font-size="13" font-weight="600" fill="#ffffff">93.3</text>
+<text x="48" y="628.5" font-size="13" fill="#c3d3e8">short prompt · cold (34 tok)</text>
+<rect x="450" y="614" width="101.8" height="20" rx="4" fill="url(#gBlue)"/>
+<text x="560.8" y="628.5" font-size="13" font-weight="600" fill="#ffffff">80.8</text>
+<text x="48" y="659.5" font-size="13" fill="#c3d3e8">long context · 99,448-token prompt</text>
+<rect x="450" y="645" width="73.1" height="20" rx="4" fill="url(#gBlue)"/>
+<text x="532.1" y="659.5" font-size="13" font-weight="600" fill="#ffffff">58.0</text>
+<text x="570.3" y="659.5" font-size="10.5" fill="#7b90ae">(engine log 50.4)</text>
+<rect x="36" y="675" width="4" height="16" rx="2" fill="#22d3ee"/>
+<text x="48" y="688" font-size="14.5" font-weight="700" fill="#eef4fc">RTX 5070 12 GB · Windows · Basalt v0.10.0  (same preset)</text>
+<text x="1164" y="688" font-size="11.5" fill="#8ea6c6" text-anchor="end">≈2× 5060 Ti on the batch: 0.40–0.44 vs 0.78–0.88 s/item</text>
+<text x="48" y="715.5" font-size="13" fill="#c3d3e8">community · same preset (lan5070b)</text>
+<rect x="450" y="701" width="596" height="20" rx="4" fill="url(#gCyan)" fill-opacity="0.30"/>
+<rect x="914.9" y="701" width="131" height="20" rx="4" fill="url(#gCyan)"/>
+<line x1="914.9" y1="698" x2="914.9" y2="724" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="1055" y="715.5" font-size="13" font-weight="600" fill="#ffffff">369–473</text>
+<text x="48" y="746.5" font-size="13" fill="#c3d3e8">production · ~35-tok outputs, mean (lan5070a)</text>
+<rect x="450" y="732" width="268" height="20" rx="4" fill="url(#gCyan)"/>
+<text x="727" y="746.5" font-size="13" font-weight="600" fill="#ffffff">212.7</text>
+<text x="773.3" y="746.5" font-size="10.5" fill="#7b90ae">(median 211.7)</text>
+<rect x="36" y="762" width="4" height="16" rx="2" fill="#fbbf24"/>
+<text x="48" y="775" font-size="14.5" font-weight="700" fill="#eef4fc">RTX 5060 Ti 8 GB · Windows · PolyStrata v0.2.20-poly.16  (UD-IQ2_XS, 2-bit, 24.5 GB)</text>
+<text x="1164" y="775" font-size="11.5" fill="#8ea6c6" text-anchor="end">peak VRAM 5.84–7.34 GiB · prefill 805–918 tok/s</text>
+<text x="48" y="802.5" font-size="13" fill="#c3d3e8">BasinKV · 106,411-token prompt</text>
+<rect x="450" y="788" width="118.9" height="20" rx="4" fill="url(#gAmber)"/>
+<text x="577.9" y="802.5" font-size="13" font-weight="600" fill="#ffffff">94.4</text>
+<text x="48" y="833.5" font-size="13" fill="#c3d3e8">BasinKV · short prompt (33 tok)</text>
+<rect x="450" y="819" width="101.4" height="20" rx="4" fill="url(#gAmber)"/>
+<text x="560.4" y="833.5" font-size="13" font-weight="600" fill="#ffffff">80.5</text>
+<text x="48" y="864.5" font-size="13" fill="#c3d3e8">tuned · short prompt (33 tok)</text>
+<rect x="450" y="850" width="87.1" height="20" rx="4" fill="url(#gAmber)"/>
+<text x="546.1" y="864.5" font-size="13" font-weight="600" fill="#ffffff">69.1</text>
+<text x="48" y="895.5" font-size="13" fill="#c3d3e8">tuned · 31,691-token prompt</text>
+<rect x="450" y="881" width="86.1" height="20" rx="4" fill="url(#gAmber)"/>
+<text x="545.1" y="895.5" font-size="13" font-weight="600" fill="#ffffff">68.3</text>
+<text x="48" y="926.5" font-size="13" fill="#c3d3e8">default · short prompt (33 tok)</text>
+<rect x="450" y="912" width="78.6" height="20" rx="4" fill="url(#gAmber)"/>
+<text x="537.6" y="926.5" font-size="13" font-weight="600" fill="#ffffff">62.4</text>
+<text x="48" y="957.5" font-size="13" fill="#c3d3e8">default · 31,691-token prompt</text>
+<rect x="450" y="943" width="68.3" height="20" rx="4" fill="url(#gAmber)"/>
+<text x="527.3" y="957.5" font-size="13" font-weight="600" fill="#ffffff">54.2</text>
+<rect x="36" y="973" width="4" height="16" rx="2" fill="#34d399"/>
+<text x="48" y="986" font-size="14.5" font-weight="700" fill="#eef4fc">32 GB Mac · Splash :8080 · Qwen4-35B-A3B vision</text>
+<text x="1164" y="986" font-size="11.5" fill="#8ea6c6" text-anchor="end">≈23.6 GB wired · shared host, not a clean microbench</text>
+<text x="48" y="1013.5" font-size="13" fill="#c3d3e8">recovered after load · decode (shared host)</text>
+<rect x="450" y="999" width="94.5" height="20" rx="4" fill="url(#gTeal)" fill-opacity="0.72" stroke="#34d399" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="553.5" y="1013.5" font-size="13" font-weight="600" fill="#a7f3d0">~75</text>
+<text x="48" y="1044.5" font-size="13" fill="#c3d3e8">last /status sample · decode (memory pressure)</text>
+<rect x="450" y="1030" width="51" height="20" rx="4" fill="url(#gTeal)" fill-opacity="0.72" stroke="#34d399" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="510" y="1044.5" font-size="13" font-weight="600" fill="#a7f3d0">40.5</text>
+<line x1="36" y1="1080" x2="1164" y2="1080" stroke="#ffffff" stroke-opacity="0.09"/>
+<text x="36" y="1102" font-size="10.8" fill="#8ea6c6">Sources — engine_bench/REPORT.md + raw/*.json (RTX 5060 Ti, 2026-12-20) · basalt_rollout/REPORT.md (RTX 5070) · qwen4_load/QWEN4_LOAD_REPORT.md + state.json (Mac Splash, 2026-12-21).</text>
+<text x="36" y="1120" font-size="10.8" fill="#7b90ae">Self-measured, single-run numbers; workloads, prompts, quantization and host load differ by row — read the labels before comparing bar lengths.</text>
+<text x="36" y="1142" font-size="10.8" font-weight="600" fill="#60a5fa">github.com/a2783187493-boop/skydive-inference</text>
+<text x="1164" y="1142" font-size="10.8" fill="#7b90ae" text-anchor="end">demo/make_throughput.py · SVG · no external assets</text>
+</svg>

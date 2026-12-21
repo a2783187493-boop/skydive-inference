@@ -1,0 +1,29 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:8082/v1  openai+anthropic  stats http://127.0.0.1:8082/
+[server] qwen4  kv=int8 ctx=131072 verify-window=8 temp=1.0 top_p=0.95 top_k=20
+[server] engine log: C:\Users\EDY\.cache\basalt\2b6e2668d86e1b56\engine.log
+[server] warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+[server] planning weight allocation
+[server] auto     ram-experts=17.0GB pool-affinity=auto pool=9
+[server] ram      floor 4.5 GiB (0.0 file cache) of 22.3 GiB free, 0.0 GiB experts on SSD, RAM copy target 14.2 GiB
+[server] placed   cuda0 5.0GiB 2.3s
+[server] placed   ram 14.6GiB 8.4s
+[server] loaded   19.6GiB 11.6s  cuda0=5.0GiB ram=14.6GiB
+[server] kv       0.1/1.5GiB cuda0 elastic slots=1 ceiling=131072
+[server] slots    slots 1 × up to 131072 ctx, others queue
+[server] weights  loaded, ctx=131072 images=off
+[server] s1 read  pp=28672/56817 5361t/s 5s
+[server] s1 read  pp=56812/56817 5282t/s 11s
+[server] live | s1 tg=26/32 | total --
+[server] s1 done  pp=56817/0c 11.2s 5054t/s  tg=32 50.0t/s acc=56% dl=2.3  ttft=11.4s  end=length  hit=36.6%  pcie=0.0%  ssd=6.5%
+[server] s1 read  pp=25600/88768 5076t/s 5s
+[server] s1 read  pp=51200/88768 5027t/s 10s
+[server] s1 read  pp=76800/88768 4978t/s 15s
+[server] live | s1 tg=1/32 | total --
+[server] s1 done  pp=88768/0c 18.3s 4858t/s  tg=32 44.5t/s acc=43% dl=1.9  ttft=18.4s  end=length  hit=46.1%  pcie=0.0%  ssd=8.2%
+[server] s1 read  pp=28160/99448 4819t/s 6s
+[server] s1 read  pp=56320/99448 4760t/s 12s
+[server] s1 read  pp=84480/99448 4712t/s 18s
+[server] live | s1 tg=1/32 | total --
+[server] s1 done  pp=99448/0c 21.6s 4596t/s  tg=32 50.4t/s acc=48% dl=1.6  ttft=21.7s  end=length  hit=49.4%  pcie=0.0%  ssd=10.2%
+[server] s1 done  pp=29/0c 0.5s  tg=2 24.2t/s acc=67% dl=1.0  ttft=0.6s  end=stop  hit=42.6%  pcie=0.0%  ssd=5.1%

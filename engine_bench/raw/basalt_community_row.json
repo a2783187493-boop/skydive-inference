@@ -1,0 +1,38 @@
+{
+  "submitter": "node6bench",
+  "date": "2026-12-20",
+  "commit": "a4cfc94f79",
+  "engine_version": "0.10.0",
+  "preset": "community-1",
+  "model": "Qwen4-35B-A3B",
+  "gpus": [
+    {
+      "name": "RTX 5060 Ti",
+      "vram_gib": 8,
+      "power_w": 180,
+      "pcie": "4.0 x8",
+      "h2d_gbps": 13.4,
+      "sm_mhz": 2842,
+      "mem_mhz": 13801
+    }
+  ],
+  "ram_gib": 32,
+  "cpu": "Intel Core i5-14400F, 10 cores",
+  "ram_gbps": 36.5,
+  "os": "Windows",
+  "quant": "NVFP4",
+  "kv": "int8",
+  "prefill_16k_tps": 5275.5,
+  "prefill_64k_tps": 4615.9,
+  "decode_tps": 161.3,
+  "decode_conv_tps": 93.3,
+  "decode_struct_tps": 203.1,
+  "decode_prose_tps": 99.3,
+  "accept_conv_pct": 58.7,
+  "accept_struct_pct": 93.6,
+  "accept_prose_pct": 52.1,
+  "draft_len_conv": 2.9,
+  "draft_len_struct": 6.9,
+  "draft_len_prose": 2.0,
+  "engine_args": "--gpu 0 --max-context 66661 --kv int8"
+}

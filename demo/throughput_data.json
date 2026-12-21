@@ -1,0 +1,142 @@
+{
+  "title": "Qwen4-35B-A3B local inference — decode throughput (tok/s)",
+  "units": "decode tokens per second (higher is better)",
+  "axis_max": 500.0,
+  "generated_by": "demo/make_throughput.py",
+  "note": "Self-measured, single-run numbers; workloads, prompts, quantization and host load differ by row.",
+  "groups": [
+    {
+      "title": "RTX 5060 Ti 8 GB · Windows · Basalt v0.10.0  (NVFP4, 34.4 GB, kv int8)",
+      "note": "peak VRAM 7.02 GiB · 21.7 GiB RAM · ctx 131,072",
+      "rows": [
+        {
+          "label": "community · struct fixture (7,230 tok)",
+          "value": 203.1,
+          "display": "203.1",
+          "source": "engine_bench/raw/basalt_community_row.json decode_struct_tps"
+        },
+        {
+          "label": "★ community · weighted, 3 fixtures",
+          "value": 161.3,
+          "display": "161.3",
+          "source": "engine_bench/raw/basalt_community_row.json decode_tps",
+          "highlight": true
+        },
+        {
+          "label": "short prompt · hot (34 tok)",
+          "value": 115.9,
+          "display": "115.9",
+          "source": "engine_bench/REPORT.md §2 table (engine log 107.7 tok/s)"
+        },
+        {
+          "label": "community · prose fixture (975 tok)",
+          "value": 99.3,
+          "display": "99.3",
+          "source": "engine_bench/raw/basalt_community_row.json decode_prose_tps"
+        },
+        {
+          "label": "community · conv fixture (1,200 tok)",
+          "value": 93.3,
+          "display": "93.3",
+          "source": "engine_bench/raw/basalt_community_row.json decode_conv_tps"
+        },
+        {
+          "label": "short prompt · cold (34 tok)",
+          "value": 80.8,
+          "display": "80.8",
+          "source": "engine_bench/REPORT.md §2 table (engine log 77.8 tok/s)"
+        },
+        {
+          "label": "long context · 99,448-token prompt",
+          "value": 58.0,
+          "display": "58.0",
+          "source": "engine_bench/REPORT.md §2 table / raw/basalt_serve_long.log",
+          "note": "engine log 50.4"
+        }
+      ]
+    },
+    {
+      "title": "RTX 5070 12 GB · Windows · Basalt v0.10.0  (same preset)",
+      "note": "≈2× 5060 Ti on the batch: 0.40–0.44 vs 0.78–0.88 s/item",
+      "rows": [
+        {
+          "label": "community · same preset (lan5070b)",
+          "value": 469.0,
+          "display": "369–473",
+          "source": "basalt_rollout/REPORT.md §5 (community same preset 369–473 tok/s)",
+          "range": [
+            369.0,
+            473.0
+          ]
+        },
+        {
+          "label": "production · ~35-tok outputs, mean (lan5070a)",
+          "value": 212.7,
+          "display": "212.7",
+          "source": "basalt_rollout/REPORT.md §7.4 (/metrics, 12 recent requests)",
+          "note": "median 211.7"
+        }
+      ]
+    },
+    {
+      "title": "RTX 5060 Ti 8 GB · Windows · PolyStrata v0.2.20-poly.16  (UD-IQ2_XS, 2-bit, 24.5 GB)",
+      "note": "peak VRAM 5.84–7.34 GiB · prefill 805–918 tok/s",
+      "rows": [
+        {
+          "label": "BasinKV · 106,411-token prompt",
+          "value": 94.4,
+          "display": "94.4",
+          "source": "engine_bench/raw/poly_bench_long.json runs[1].decode_tok_s"
+        },
+        {
+          "label": "BasinKV · short prompt (33 tok)",
+          "value": 80.5,
+          "display": "80.5",
+          "source": "engine_bench/raw/poly_bench_long.json runs[0].decode_tok_s"
+        },
+        {
+          "label": "tuned · short prompt (33 tok)",
+          "value": 69.1,
+          "display": "69.1",
+          "source": "engine_bench/raw/poly_bench_tuned.json runs[0].decode_tok_s"
+        },
+        {
+          "label": "tuned · 31,691-token prompt",
+          "value": 68.3,
+          "display": "68.3",
+          "source": "engine_bench/raw/poly_bench_tuned.json runs[1].decode_tok_s"
+        },
+        {
+          "label": "default · short prompt (33 tok)",
+          "value": 62.4,
+          "display": "62.4",
+          "source": "engine_bench/raw/poly_bench.json runs[0].decode_tok_s"
+        },
+        {
+          "label": "default · 31,691-token prompt",
+          "value": 54.2,
+          "display": "54.2",
+          "source": "engine_bench/raw/poly_bench.json runs[1].decode_tok_s"
+        }
+      ]
+    },
+    {
+      "title": "32 GB Mac · Splash :8080 · Qwen4-35B-A3B vision",
+      "note": "≈23.6 GB wired · shared host, not a clean microbench",
+      "rows": [
+        {
+          "label": "recovered after load · decode (shared host)",
+          "value": 75.0,
+          "display": "~75",
+          "source": "qwen4_load/QWEN4_LOAD_REPORT.md health notes ('~1.5 s TTFT / 75 tok/s decode')"
+        },
+        {
+          "label": "last /status sample · decode (memory pressure)",
+          "value": 40.5,
+          "display": "40.5",
+          "source": "qwen4_load/state.json metrics_decode_tps = 40.48633977"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+starting qwen4-35b-a3b-ud-iq2_xs on port 8080 (a first start takes a minute or two) ...
+
+qwen4-35b-a3b-ud-iq2_xs (qwen4exp, UD-IQ2_XS, context 32768)
+       prompt      tokens in            out         TTFT s  prefill tok/s   decode tok/s     cache hits      MTP right       VRAM GiB        RAM GiB          GPU %          CPU %
+        short             33            256          3.651            9.1           69.1          0.901          0.635           7.33          16.79           24.1           26.1
+   long-24000          31691            177         36.102          878.6           68.3          0.899          0.559           7.32          19.02           36.4           10.1
+
+VRAM and RAM are the machine's use at its highest while the request ran, not the engine's alone.
+written: D:\engines\dl\poly_bench_tuned.json
+EXIT 0 
