@@ -246,6 +246,7 @@ def run_job(job, stats, lock, fout_cache):
         fout_cache[job.out].write(json.dumps(row, ensure_ascii=False) + "\n")
         fout_cache[job.out].flush()
         stats["done"] += 1
+        stats["pending"] = max(0, stats.get("pending", 0) - 1)  # 2026-12-22 daily-audit: decrement remaining (was stuck at round total)
         if err:
             stats["err"] += 1
         else:
